@@ -1,0 +1,144 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+body{
+    background-color: black;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    display: grid;
+    grid-template-rows:100px 1fr 100px;
+    grid-template-columns:300px 1fr;
+    grid-template-areas: 
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+/* Tablet */
+@media (max-width: 900px) {
+
+    body {
+        grid-template-columns: 200px 1fr;
+    }
+
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    body {
+        height: auto;
+        min-height: 100vh;
+
+        grid-template-columns: 1fr;
+        grid-template-rows: 80px auto 1fr 80px;
+
+        grid-template-areas:
+        "header"
+        "sidebar"
+        "main"
+        "footer";
+    }
+
+}
+/*header*/
+.header{
+    grid-area: header;
+    background-color: lightslategray;
+       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+       display: grid;
+       padding-top: 30px;
+       grid-template-columns: 200px 1fr 200px 100px;
+       grid-template-rows: 1fr;
+       grid-template-areas: 
+       "logo taskbar searchbar identity";
+}
+.logo {
+    grid-area: logo;  
+} 
+.taskbar{
+    grid-area: taskbar;  
+}
+.taskbar ul{
+    display: flex;
+    list-style: none;
+    gap: 10px;
+}
+.taskbar ul :hover{
+    color: aliceblue;
+}
+.searchbar{
+grid-area: searchbar;
+}
+.searbar textarea{
+    background-color: aliceblue;
+    height: 30px;
+    width: 150px;
+    border-radius: 5px;
+}
+.identity{
+grid-area: identity;
+}
+
+
+/*sidebar*/
+.sidebar{
+    grid-area: sidebar;
+    background-color: green;
+}
+.menu input{
+    display: none;
+}
+.menu label {
+    display: block;
+    padding: 10px;
+    color: #b6c3ce;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.menu input:checked + label {
+    background-color: #293f51;
+    color: #42d6b0;
+}
+
+
+/*main*/
+.main{
+    grid-area: main;
+    background-color: greenyellow;     
+}
+.dm{
+    padding: 100px 100px;
+    display: flex;
+    gap: 50px;
+}
+.desktop{
+   height: 400px;
+   width: 400px;
+   background-color: #293f51;
+   padding: 30px 30px;
+}
+.mobile{
+   height: 400px;
+   width: 400px;
+   background-color: #293f51;
+   padding: 30px 30px;
+}
+.container1{
+     height: 200px;
+   width: 200px;
+   background-color: #b6c3ce;
+}
+
+.container2{
+     height: 200px;
+   width: 200px;
+   background-color: #b6c3ce;
+    
+}
+
+.footer{
+    grid-area: footer;
+    background-color: lightslategray;
+}
